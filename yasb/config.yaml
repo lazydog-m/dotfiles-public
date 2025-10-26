@@ -1,0 +1,437 @@
+watch_stylesheet: true
+watch_config: true
+debug: false
+komorebi:
+  start_command: "komorebic start --whkd"
+  stop_command: "komorebic stop --whkd"
+  reload_command: "komorebic stop --whkd && komorebic start --whkd"
+bars:
+  primary-bar:
+    enabled: true
+    screens: ['*'] 
+    class_name: "yasb-bar"
+    alignment:
+      position: "top"
+      center: false
+    blur_effect:
+      enabled: true # Blur effect will be applied to the bar
+      acrylic: true # Acrylic effect will be applied to the bar
+      dark_mode: true # Dark mode will also add more shadow to the bar
+      round_corners: false # Default radius from OS
+      border_color: None # If is None border will be removed, System will use OS accent color, otherwise you can set your own HEX color (this option is related to round_corners=true) 
+    window_flags:
+      always_on_top: false
+      windows_app_bar: true
+    dimensions:
+      width: "100%"
+      height: 29
+    padding:
+      top: 0
+      left: 0
+      bottom: 0
+      right: 0
+    widgets:
+      left: [
+        "home",
+          # "komorebi_control",
+          "apps",
+          # "taskbar",
+          # "cpu",
+          "memory",
+          "traffic",
+          # "media",
+          # "cava",
+      ]
+      center: [
+          "komorebi_workspaces",
+          "active_window",
+        ]
+      right: [
+        # "komorebi_active_layout",
+          # "systray",
+          # "ip_info",
+          "notes",
+          "weather",
+          "volume",
+          "ip_config",
+          # "wifi",
+          # "disk",
+          "clock",
+          # "power_menu",
+      ]
+widgets:
+  apps:
+    type: "yasb.applications.ApplicationsWidget"
+    options:
+      container_padding:
+        top: 0
+        left: 0
+        bottom: 0
+        right: 0
+      label: "{data}"
+      app_list:
+        - { icon: "\uf268",launch: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" }
+        - { icon: "\udb80\ude39",launch: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" }
+        - { icon: "\uf01d",launch: "C:\\Users\\lazydog\\Documents\\app\\lazy-airdrop.dev\\LazyAirdrop.bat" }
+        - { icon: "\uf489", launch: "wt" }
+        - { icon: "\udb82\ude1e",launch: "C:\\Users\\lazydog\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe" }
+        - { icon: "\uf2c6",launch: "C:\\Users\\lazydog\\AppData\\Roaming\\Telegram Desktop\\Telegram.exe" }
+  home:
+    type: "yasb.home.HomeWidget"
+    options:
+      label: "<span>\uD83D\uDC23</span>"
+      menu_list:
+        - { title: "Home", path: "~" }
+        - { title: "Downloads", path: "C:\\Users\\lazydog\\Downloads"}
+        - { title: "Documents", path: "C:\\Users\\lazydog\\Documents"}
+      system_menu: true
+      power_menu: true
+      blur: true
+      round_corners: true
+      round_corners_type: "normal"
+      border_color: ""
+      distance: 10
+      container_padding:
+        top: 0
+        left: 0
+        bottom: 0
+        right: 0
+  notes:
+    type: "yasb.notes.NotesWidget"
+    options:
+      label: "<span>\udb82\udd0c</span> {count}"
+      label_alt: "<span>\udb82\udd0c</span> {count} notes"
+    container_padding:
+      top: 0
+      left: 0
+      bottom: 0
+      right: 0
+    menu:
+      blur: true
+      round_corners: true
+      round_corners_type: "normal"
+      border_color: "System"
+      alignment: "right"
+      direction: "down"
+      offset_top: 6
+      offset_left: 0
+      max_title_size: 150
+      show_date_time: true
+    icons:
+      note: "\udb82\udd0c"
+      delete: "\ue20d"
+    callbacks:
+      on_left: "toggle_menu"
+      on_middle: "do_nothing"
+      on_right: "toggle_label"
+    label_shadow:
+      enabled: true
+      color: "black"
+      radius: 3
+      offset: [ 1, 4 ]
+  traffic:
+    type: "yasb.traffic.TrafficWidget"
+    options:
+      label: "\uea9a {download_speed} \ueaa1 {upload_speed}"
+      label_alt: "<span>\udb82\udcfa</span> Download {download_speed} | Upload {upload_speed}"
+      update_interval: 1500
+      callbacks:
+        on_left: 'toggle_label'
+        on_right: 'exec cmd /c Taskmgr'
+  cpu:
+    type: "yasb.cpu.CpuWidget"
+    options:
+      label: "<span>\uf4bc</span> {info[percent][total]}%"
+      label_alt: "<span>\uf437</span> {info[histograms][cpu_percent]}"
+      update_interval: 1500
+      callbacks:
+        on_right: "exec cmd /c Taskmgr"
+  memory:
+    type: "yasb.memory.MemoryWidget"
+    options:
+      # label: "<span>\uefc5</span> {virtual_mem_percent}%"
+      label: "<span>\uf4bc</span> {virtual_mem_percent}%"
+      label_alt: "<span>\uf4bc</span> {virtual_mem_used}/{virtual_mem_total}"
+      update_interval: 5000
+      callbacks:
+        on_right: "exec cmd /c Taskmgr"
+  active_window:
+    type: "yasb.active_window.ActiveWindowWidget"
+    options:
+      label: "{win[title]}"
+      label_alt: "[class_name='{win[class_name]}' exe='{win[process][name]}' hwnd={win[hwnd]}]"
+      label_no_window: "Lazydog - Home"
+      label_icon: true
+      label_icon_size: 14
+      max_length: 56
+      max_length_ellipsis: "..."
+      monitor_exclusive: true
+  media:
+      type: "yasb.media.MediaWidget"
+      options:
+        label: "{title}"
+        label_alt: "{artist}"
+        max_field_size:
+          label: 25
+          label_alt: 25
+        show_thumbnail: false
+        controls_only: false
+        controls_left: true
+        hide_empty: true
+        thumbnail_alpha: 250
+        thumbnail_padding: 8
+        thumbnail_corner_radius: 0
+        icons:
+          prev_track: ""
+          next_track: ""
+          play: "<span>\uf001</span>"
+          pause: "<span>\uf001</span>"
+  clock:
+    type: "yasb.clock.ClockWidget"
+    options:
+      label: "<span>\udb80\udd50</span> {%A, %d/%m/%Y %R}"
+      # label: "<span>\udb80\udd50</span> {%a, %d %b %H:%M}"
+      label_alt: "<span>\udb80\udd50</span> {%A, %d %B %Y %R}"
+      # label_alt: "<span>\udb80\udd50</span> {%A, %d %B %Y %H:%M}"
+      timezones: []
+  komorebi_workspaces:
+    type: "komorebi.workspaces.WorkspaceWidget"
+    options:
+      label_offline: "Komorebi Offline"
+      label_workspace_btn: ""
+      label_workspace_active_btn: ""
+      label_workspace_populated_btn: ""
+      label_default_name: "{index}"
+      label_zero_index: false
+      hide_empty_workspaces: false
+      hide_if_offline: true
+      # toggle_workspace_layer:
+      #   enabled: false
+      #   tiling_label: "\udb81\ude40 Tiling"
+      #   floating_label: "\udb80\udd37 Floating"
+      animation: true
+  komorebi_control:
+    type: "komorebi.control.KomorebiControlWidget"
+    options:
+      label: "<span>\udb81\udf17</span>"
+      icons:
+        start: "\uead3"
+        stop: "\uead7"
+        reload: "\uead2"
+      run_ahk: false
+      run_whkd: true
+      show_version: true
+      komorebi_menu:
+        blur: True
+        round_corners: True
+        round_corners_type: "normal"
+        border_color: None
+        alignment: "left"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+  komorebi_active_layout:
+    type: "komorebi.active_layout.ActiveLayoutWidget"
+    options:
+      hide_if_offline: true
+      label: "{icon}"
+      layouts: ['bsp', 'columns', 'rows', 'vertical_stack', 'horizontal_stack', 'ultrawide_vertical_stack','right_main_vertical_stack']
+      layout_icons:
+        bsp: "Default"
+        columns: "COLS"
+        rows: "ROWS"
+        vertical_stack: "V-STACK"
+        horizontal_stack: "H-STACK"
+        ultrawide_vertical_stack: "W-STACK"
+        right_main_vertical_stack: "RMV-STACK"
+        monocle: "Full"
+        maximised: "MAX"
+        floating: "FLOATING"
+        paused: "PAUSED"
+      container_padding:
+        top: 0
+        left: 8
+        bottom: 0
+        right: 8
+      callbacks:
+        on_left: 'next_layout'
+        on_middle: 'toggle_monocle'
+        on_right: 'prev_layout'
+  weather:
+      type: "yasb.weather.WeatherWidget"
+      options:
+        label: "<span>{icon}</span> {temp}"
+        label_alt: "<span>{icon}</span>{location}: Min {min_temp}, Max {max_temp}"
+        api_key: 'fc80d125943046f187b110605253108' # Get your free API key from https://www.weatherapi.com/ //airdrophub.dev@gmail.com //free
+        update_interval: 600 # Update interval in seconds, Min 600 seconds
+        hide_decimal: true
+        location: 'Thanh Hoa' # You can use "USA Los Angeles 90006" {COUNTRY CITY ZIP_CODE}, or just city.
+        callbacks:
+          on_left: "toggle_label"
+        icons: 
+          sunnyDay: "\ue30d"
+          clearNight: "\ue32b"
+          cloudyDay: "\udb81\udd99"
+          cloudyNight: "\ue311"
+          rainyDay: "\udb81\ude7e"
+          rainyNight: "\udb81\ude7e"
+          snowyIcyDay: "\udb81\udd98"
+          snowyIcyNight: "\udb81\udd98"
+          blizzardDay: "\uebaa"
+          default: "\uebaa"
+          # https://www.weatherapi.com/docs/
+          # Usage {temp}, {min_temp}, {max_temp}, {temp_f}, {min_temp_f}, {max_temp_f}, {location}, {humidity}, {icon}, {conditions}
+  volume:
+    type: "yasb.volume.VolumeWidget"
+    options:
+      label: "<span>{icon}</span> {level}"
+      label_alt: "{volume}"
+      volume_icons:
+        - "\ueee8" 
+        - "\uf026"
+        - "\uf027" 
+        - "\uf027"  
+        - "\uf028"
+      audio_menu:
+        blur: True
+        round_corners: True
+        round_corners_type: 'normal'
+        border_color: '#45475a'
+        alignment: 'right'
+        direction: 'down'
+        distance: 6
+      callbacks:
+        on_left: "toggle_volume_menu"
+        on_right: "exec cmd.exe /c start ms-settings:sound"
+  power_menu:
+    type: "yasb.power_menu.PowerMenuWidget"
+    options:
+      label: "\uf011"
+      uptime: True
+      blur: False
+      blur_background: True
+      animation_duration: 250 # Milisecond 
+      button_row: 3 # Number of buttons in row, min 1 max 5
+      buttons:
+        lock: ["\uea75","Lock"]
+        signout: ["\udb80\udf43","Sign out"]
+        shutdown: ["\uf011","Shut Down"]
+        restart: ["\uead2","Restart"]
+        hibernate: ["\uf28e","Hibernate"]
+        cancel: ["\udb81\udf3a","Cancel"]
+  disk:
+    type: "yasb.disk.DiskWidget"
+    options:
+        label: "<span>\uf473</span>"
+        label_alt: "<span>\uf473</span>"
+        group_label:
+          volume_labels: ["C", "D", "E", "F"]
+          show_label_name: true 
+          blur: True
+          round_corners: True
+          round_corners_type: "normal"
+          border_color: "System"
+          alignment: "right"
+          direction: "down"
+          distance: 6
+        callbacks:
+          on_left: "toggle_group"
+  taskbar:
+    type: "yasb.taskbar.TaskbarWidget"
+    options:
+      icon_size: 14
+      animation:
+        enabled: true
+        duration: 200
+        type: "fadeInOut"
+      title_label:
+        enabled: false
+        show: "focused"
+        min_length: 10
+        max_length: 30
+      ignore_apps:
+        processes: []
+        titles: []
+        classes: []
+      container_padding: 
+        top: 0
+        left: 0
+        bottom: 0
+        right: 0
+  wifi:
+      type: "yasb.wifi.WifiWidget"
+      options:
+        label: "<span>{wifi_icon}</span>"
+        label_alt: "{wifi_name}{wifi_strength}%"
+        update_interval: 5000
+        callbacks:
+          on_left: "toggle_label"
+          on_middle: "do_nothing"
+          on_right: "exec cmd.exe /c start ms-settings:network"
+          systray:
+      type: "yasb.systray.SystrayWidget"
+      options:
+        class_name: "systray"
+        show_unpinned: true
+        show_unpinned_button: false
+        show_battery: false
+        show_volume: false
+        show_network: false
+  systray:
+    type: "yasb.systray.SystrayWidget"
+    options:
+      class_name: "systray"
+      label_collapsed: "\uf137"
+      label_expanded: "\uf138"
+      label_position: "right" # Can be "left" or "right"
+      icon_size: 15 # Can be any integer between 8 and 64
+      pin_click_modifier: "alt" # Can be "ctrl", "alt" or "shift"
+      #show_unpinned: false
+      show_unpinned: false
+      show_unpinned_button: true
+      show_battery: false
+      show_volume: false
+      show_network: false
+      btn_shadow:
+        enabled: true
+        color: "black"
+        radius: 3
+        offset: [ 1, 1 ]
+      unpinned_vis_btn_shadow:
+        enabled: true
+        color: "black"
+        radius: 3
+        offset: [ 1, 1 ]
+  cava:
+    type: "yasb.cava.CavaWidget"
+    options:
+      bar_height: 12
+      gradient: 1
+      reverse: 0
+      sensitivity: 100
+      foreground: "#89b4fa"
+      gradient_color_1: '#74c7ec'
+      gradient_color_2: '#89b4fa'
+      gradient_color_3: '#cba6f7'
+      bars_number: 8
+      bar_spacing: 2
+      bar_width: 4
+      sleep_timer: 0
+      hide_empty: true
+      container_padding:
+        top: 0
+        left: 0
+        bottom: 0
+        right: 0
+  ip_config:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: "<span>\ueb01</span>"
+      label_alt: "<span>\ueb01</span> {data}"
+      class_name: "ipconfig-widget"
+      exec_options:
+        run_cmd: "powershell -NoProfile -Command Get-NetIPConfiguration ^| Where-Object { $_.IPv4Address -and $_.IPv4DefaultGateway -ne $null } ^| Select-Object -First 1 -ExpandProperty IPv4Address ^| Select-Object -ExpandProperty IPAddress"
+        return_format: "string"
+        hide_empty: false
+      callbacks:
+        on_left: "toggle_label"
