@@ -106,3 +106,33 @@ Pin: version 138.*
 Pin-Priority: 1001
 ```
 
+## WacOS change powershell to wsl
+$exePath = "C:\Users\lazydog\Downloads\WacOS-build-68\bin\WacOSTerminal.exe"
+Copy-Item $exePath "$exePath.bak" -Force
+
+$bytes = [System.IO.File]::ReadAllBytes($exePath)
+$enc = [System.Text.Encoding]::ASCII
+
+$oldStr = "powershell.exe -NoLogo -NoExit -Command "
+$newStr = 'wsl.exe ~ -e bash -c "exec bash" --      ' # Đủ đúng 41 ký tự
+
+$oldBytes = $enc.GetBytes($oldStr)
+$newBytes = $enc.GetBytes($newStr)
+
+$count = 0
+for ($i = 0; $i -le $bytes.Length - $oldBytes.Length; $i++) {
+    $match = $true
+    for ($j = 0; $j -lt $oldBytes.Length; $j++) {
+        if ($bytes[$i + $j] -ne $oldBytes[$j]) { $match = $false; break }
+    }
+    if ($match) {
+        [Array]::Copy($newBytes, 0, $bytes, $i, $newBytes.Length)
+        $count++
+    }
+}
+[System.IO.File]::WriteAllBytes($exePath, $bytes)
+Write-Host "Đã vá thành công $count vị trí trên bản build-68!"
+
+
+
+
